@@ -82,9 +82,9 @@ callbacks.accept = function(sourceNodeScope, destNodesScope, destIndex) {
 ```
 
 #### itemRemoved, itemAdded, itemMoved, orderChanged
-These 4 function had been merged to `nodeMoved`.
+These 4 functions had been merged to `nodeDropped`.
 ```js
-callbacks.nodeMoved = function(sourceNodeScope, sourceNodesScope, sourceIndex, destNodesScope, destIndex) {
+callbacks.nodeDropped = function(sourceNodeScope, sourceNodesScope, sourceIndex, destNodesScope, destIndex) {
 };
 ```
 - Using `destNodesScope` to get which nodes had been added node.
@@ -92,4 +92,24 @@ callbacks.nodeMoved = function(sourceNodeScope, sourceNodesScope, sourceIndex, d
 - Using `destNodesScope.isParent(sourceNodeScope)` to check if it moves in same parent node
 - Using `sourceIndex` to get the index before it was dragged.
  
+#### start, move, stop
+These 3 functions had been changed to `dragStart`, `dragMove` and `dragStop`.
 
+V1.x
+```js
+callbacks.start = function(scope, modelData, elements) {
+};
+callbacks.move = function(scope, modelData, elements) {
+}
+callbacks.stop = function(scope, modelData, elements) {
+}
+```
+V2.0
+```js
+callbacks.dragStart = function(scope, modelData, elements) {
+};
+callbacks.dragMove = function(scope, modelData, elements) {
+}
+callbacks.dragStop = function(scope, modelData, elements) {
+}
+```
