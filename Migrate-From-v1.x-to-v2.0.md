@@ -1,7 +1,7 @@
 We made a lot of changes on v2.0, so if you want to upgrade v1.x to v2.0, something you have to do:
 
 ### HTML Template Changes
-- Add `ui-tree` to your root
+- Add `ui-tree` to the root of the tree
 - Rename `ui-nested-sortable` to `ui-tree-nodes`
 - Rename `ui-nested-sortable-item` to `ui-tree-node`
 - Rename `ui-nested-sortable-handle` to `ui-tree-handle`
@@ -41,4 +41,41 @@ Changes to
     </li>
   </ol>
 </div>
+```
+
+### Callbacks changes
+Callbacks is passed through the directive `ui-tree` now.
+Example:
+```js
+myAppModule.controller('MyController', function($scope) {
+  $scope.treeOptions = {
+    accept: function(sourceNodeScope, destNodesScope, destIndex) {
+      return true;
+    },
+  };
+});
+```
+```html
+<div ui-tree="treeOptions">
+  <ol ui-tree-nodes ng-model="nodes">
+    <li ng-repeat="node in nodes" ui-tree-node>{{node.title}}</li>
+  </ol>
+</div>
+```
+#### Accept()
+Removed the first argument `modelData`, using `sourceNodeScope.$modelValue` can get the model data.
+V1.x:
+```js
+accept: function(modelData, sourceItemScope, targetScope, destIndex) {
+  return true;
+},
+```
+V2.0
+```js
+callbacks.accept = function(sourceNodeScope, destNodesScope, destIndex) {
+  if (destNodesScope.nodrop || destNodesScope.outOfDepth(sourceNodeScope)) {
+    return false;
+  }
+  return true;
+};
 ```
