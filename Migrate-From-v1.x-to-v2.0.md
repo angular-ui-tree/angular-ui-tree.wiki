@@ -64,6 +64,7 @@ myAppModule.controller('MyController', function($scope) {
 ```
 #### Accept()
 Removed the first argument `modelData`, using `sourceNodeScope.$modelValue` can get the model data.
+
 V1.x:
 ```js
 accept: function(modelData, sourceItemScope, targetScope, destIndex) {
@@ -79,3 +80,16 @@ callbacks.accept = function(sourceNodeScope, destNodesScope, destIndex) {
   return true;
 };
 ```
+
+#### itemRemoved, itemAdded, itemMoved, orderChanged
+These 4 function had been merged to `nodeMoved`.
+```js
+callbacks.nodeMoved = function(sourceNodeScope, sourceNodesScope, sourceIndex, destNodesScope, destIndex) {
+};
+```
+- Using `destNodesScope` to get which nodes had been added node.
+- Using `sourceNodesScope` to get which nodes have been removed node.
+- Using `destNodesScope.isParent(sourceNodeScope)` to check if it moves in same parent node
+- Using `sourceIndex` to get the index before it was dragged.
+ 
+
