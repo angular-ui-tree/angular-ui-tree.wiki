@@ -82,7 +82,7 @@ callbacks.accept = function(sourceNodeScope, destNodesScope, destIndex) {
 ```
 
 #### itemRemoved, itemAdded, itemMoved, orderChanged and itemClicked
-These functions had been merged to `nodeDropped`.
+These functions had been merged to `callbacks.dropped`.
 ```js
 callbacks.dropped = function(event) {
 };
